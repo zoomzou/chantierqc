@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChantierQC — Préparation aux examens RBQ (Québec)</title>
+  <style>
+    :root {
+      --bg: #0F1419; --card: #1A212B; --border: #334155;
+      --amber: #F59E0B; --text: #F8FAFC; --muted: #94A3B8; --green: #10B981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1A212B, #0F1419);
+      border-bottom: 3px solid var(--amber); padding: 26px 20px;
+    }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 1.35rem; font-weight: 800; color: var(--amber); }
+    .lang-switch button {
+      border: 1px solid var(--border); background: transparent; color: var(--text);
+      padding: 6px 14px; border-radius: 999px; font-weight: 600; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--amber); color: #0F1419; border-color: var(--amber); }
+    main { padding: 28px 0 48px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .feature { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #141A22; }
+    .feature strong { display: block; color: var(--amber); margin-bottom: 6px; }
+    .nav-links a {
+      display: inline-block; margin: 8px 10px 0 0; padding: 10px 16px; border-radius: 10px;
+      text-decoration: none; font-weight: 700; background: var(--amber); color: #0F1419;
+    }
+    .nav-links a.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px; border-top: 1px solid var(--border); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">ChantierQC (RBQ)</div>
+        <div class="lang-switch">
+          <button id="btn-fr" class="active" onclick="setLang('fr')">Français (QC)</button>
+          <button id="btn-en" onclick="setLang('en')">English (CA)</button>
+        </div>
+      </div>
+      <div data-lang="fr">
+        <h1>Réussissez vos examens du tronc commun RBQ du premier coup</h1>
+        <p>Administration (ADM), Sécurité sur les chantiers (GSC) et Gestion de projets (GPC) — 100 % hors ligne, bilingue fr-CA / en-CA, sans abonnement.</p>
+      </div>
+      <div data-lang="en" class="hidden">
+        <h1>Pass Your Quebec RBQ Core Licensing Exams on the First Try</h1>
+        <p>Administration (ADM), Jobsite Safety (GSC), and Project Management (GPC) — 100% offline, bilingual fr-CA / en-CA, zero subscriptions.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" data-lang="fr">
+      <h2>Fonctionnalités principales</h2>
+      <div class="grid">
+        <div class="feature">
+          <strong>900 questions par compétence</strong>
+          Scénarios québécois (B-1.1, R-20, CSTC, LATMP, CCQ, GCR, BSDQ), pratique ciblée par compétence et courbe de progression.
+        </div>
+        <div class="feature">
+          <strong>Radar des codes FTS5 hors ligne (726 repères)</strong>
+          Recherche instantanée sans accents (« securite », « hypotheque ») avec distinction Livre ouvert vs À mémoriser et liens LégisQuébec.
+        </div>
+        <div class="feature">
+          <strong>Outils de chantier &amp; liste d'examen</strong>
+          Taux horaire &amp; CNESST, estimateur licence RBQ 2026, liste de vérification jour d'examen et calculateurs TPS/TVQ &amp; métré.
+        </div>
+      </div>
+      <div class="nav-links" style="margin-top: 18px;">
+        <a href="privacy.html">Confidentialité (Loi 25)</a>
+        <a href="support.html" class="secondary">Support &amp; FAQ</a>
+      </div>
+    </section>
+
+    <section class="card hidden" data-lang="en">
+      <h2>Key Capabilities</h2>
+      <div class="grid">
+        <div class="feature">
+          <strong>900 Competency-Targeted Questions</strong>
+          Quebec jobsite scenarios (B-1.1, R-20, CSTC, AIAOD, Civil Code, GCR, BSDQ), competency drills, and mock score trend chart.
+        </div>
+        <div class="feature">
+          <strong>Offline FTS5 Open-Book Radar (726 Guides)</strong>
+          Instant accent-insensitive lookup distinguishing provided exam code books from closed-book rules, with official LégisQuébec links.
+        </div>
+        <div class="feature">
+          <strong>Free Contractor Tools &amp; Checklist</strong>
+          Hourly billing &amp; CNESST margin calculator, 2026 RBQ licence estimator, exam-day checklist, and GST/QST + takeoff calculators.
+        </div>
+      </div>
+      <div class="nav-links" style="margin-top: 18px;">
+        <a href="privacy.html">Privacy Policy (Law 25)</a>
+        <a href="support.html" class="secondary">Support &amp; FAQ</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div data-lang="fr">
+        <h2>Mention d'indépendance</h2>
+        <p>ChantierQC est une application éducative indépendante. Elle n'est ni affiliée, ni approuvée par la RBQ, la CCQ, la CNESST ou le gouvernement du Québec.</p>
+      </div>
+      <div data-lang="en" class="hidden">
+        <h2>Non-Affiliation Notice</h2>
+        <p>ChantierQC is an independent educational prep tool and is not affiliated with or endorsed by the RBQ, CCQ, CNESST, or the Government of Quebec.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 ChantierQC • <a href="privacy.html" style="color: var(--amber);">Loi 25 / Privacy</a> • <a href="support.html" style="color: var(--amber);">Support</a>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang === 'en' ? 'en-CA' : 'fr-CA';
+      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-lang]').forEach(function(el) {
+        el.classList.toggle('hidden', el.getAttribute('data-lang') !== lang);
+      });
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('en')) { setLang('en'); }
+  </script>
+</body>
+</html>

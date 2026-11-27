@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChantierQC — Support &amp; FAQ</title>
+  <style>
+    :root { --bg: #0F1419; --card: #1A212B; --border: #334155; --amber: #F59E0B; --text: #F8FAFC; --muted: #94A3B8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); padding: 22px 20px; border-bottom: 3px solid var(--amber); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .topbar a { color: var(--amber); text-decoration: none; font-weight: 700; }
+    .lang-switch button { border: 1px solid var(--border); background: transparent; color: var(--text); padding: 6px 14px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .lang-switch button.active { background: var(--amber); color: #0F1419; border-color: var(--amber); }
+    main { padding: 28px 0 48px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 16px; }
+    h2 { font-size: 1.12rem; margin: 0 0 8px; color: var(--amber); }
+    .hidden { display: none; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a href="index.html">&larr; ChantierQC</a>
+      <div class="lang-switch">
+        <button id="btn-fr" class="active" onclick="setLang('fr')">Français (QC)</button>
+        <button id="btn-en" onclick="setLang('en')">English (CA)</button>
+      </div>
+    </div>
+    <div class="container">
+      <div data-lang="fr"><h1>Support technique &amp; FAQ</h1></div>
+      <div data-lang="en" class="hidden"><h1>Technical Support &amp; FAQ</h1></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div data-lang="fr">
+      <section class="card">
+        <h2>Comment restaurer mes achats sur un autre appareil ?</h2>
+        <p>Ouvrez <strong>Paramètres (icône engrenage) &rarr; Restaurer les achats</strong> avec le même identifiant Apple. Tous les modules débloqués à vie sont restaurés immédiatement.</p>
+      </section>
+      <section class="card">
+        <h2>Y a-t-il un abonnement récurrent ?</h2>
+        <p>Non. Tous les achats dans ChantierQC sont des paiements uniques à vie, sans renouvellement automatique.</p>
+      </section>
+      <section class="card">
+        <h2>Comment passer du français (QC) à l'anglais (CA) ?</h2>
+        <p>Appuyez sur le bouton <strong>FR / EN</strong> en haut à droite de n'importe quel écran, même au milieu d'une question d'examen.</p>
+      </section>
+      <section class="card">
+        <h2>Contact direct</h2>
+        <p>Écrivez-nous à : <a href="mailto:support@chantierqc.ca" style="color: var(--amber);">support@chantierqc.ca</a></p>
+      </section>
+    </div>
+
+    <div data-lang="en" class="hidden">
+      <section class="card">
+        <h2>How do I restore my purchases on a new device?</h2>
+        <p>Open <strong>Settings (gear icon) &rarr; Restore Purchases</strong> using the same Apple ID. All lifetime module unlocks restore immediately.</p>
+      </section>
+      <section class="card">
+        <h2>Are there any recurring subscriptions?</h2>
+        <p>No. Every purchase in ChantierQC is a one-time lifetime unlock with zero auto-renewal.</p>
+      </section>
+      <section class="card">
+        <h2>How do I switch between French (QC) and English (CA)?</h2>
+        <p>Tap the <strong>FR / EN</strong> button in the top-right toolbar on any screen, even mid-question.</p>
+      </section>
+      <section class="card">
+        <h2>Direct Contact</h2>
+        <p>Email us at: <a href="mailto:support@chantierqc.ca" style="color: var(--amber);">support@chantierqc.ca</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 ChantierQC • <a href="index.html" style="color: var(--amber);">Home</a> • <a href="privacy.html" style="color: var(--amber);">Privacy (Loi 25)</a>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang === 'en' ? 'en-CA' : 'fr-CA';
+      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-lang]').forEach(function(el) {
+        el.classList.toggle('hidden', el.getAttribute('data-lang') !== lang);
+      });
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('en')) { setLang('en'); }
+  </script>
+</body>
+</html>

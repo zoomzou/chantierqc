@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChantierQC — Politique de confidentialité (Loi 25)</title>
+  <style>
+    :root { --bg: #0F1419; --card: #1A212B; --border: #334155; --amber: #F59E0B; --text: #F8FAFC; --muted: #94A3B8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    header { background: var(--card); padding: 22px 20px; border-bottom: 3px solid var(--amber); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .topbar a { color: var(--amber); text-decoration: none; font-weight: 700; }
+    .lang-switch button { border: 1px solid var(--border); background: transparent; color: var(--text); padding: 6px 14px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .lang-switch button.active { background: var(--amber); color: #0F1419; border-color: var(--amber); }
+    main { padding: 28px 0 48px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 18px; }
+    h2 { color: var(--amber); font-size: 1.15rem; margin-top: 20px; }
+    .hidden { display: none; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a href="index.html">&larr; ChantierQC</a>
+      <div class="lang-switch">
+        <button id="btn-fr" class="active" onclick="setLang('fr')">Français (QC)</button>
+        <button id="btn-en" onclick="setLang('en')">English (CA)</button>
+      </div>
+    </div>
+    <div class="container">
+      <div data-lang="fr">
+        <h1>Politique de confidentialité (Loi 25 du Québec)</h1>
+        <div>Mise à jour : novembre 2026 • Application iOS ChantierQC</div>
+      </div>
+      <div data-lang="en" class="hidden">
+        <h1>Privacy Policy (Quebec Law 25)</h1>
+        <div>Updated: November 2026 • ChantierQC iOS App</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card" data-lang="fr">
+      <h2>1. Aucun compte ni collecte de renseignements personnels</h2>
+      <p>ChantierQC fonctionne 100 % hors ligne sans création de compte, sans serveur externe et sans SDK publicitaire ou de pistage. Aucune donnée nominative, adresse courriel ou géolocalisation n'est collectée.</p>
+
+      <h2>2. Stockage local sur votre appareil</h2>
+      <p>Votre progression SM-2, vos résultats de simulations, vos favoris, votre liste d'examen et vos préférences (fr-CA / en-CA) demeurent exclusivement sur votre iPhone ou iPad dans un fichier protégé par le chiffrement matériel iOS.</p>
+
+      <h2>3. Achats intégrés via Apple StoreKit 2</h2>
+      <p>Les paiements uniques (sans abonnement) et la restauration des achats s'effectuent exclusivement via Apple StoreKit 2. ChantierQC n'a jamais accès à vos données bancaires.</p>
+
+      <h2>4. Vos droits (Loi 25)</h2>
+      <p>Vous pouvez effacer instantanément toutes vos données locales dans <em>Paramètres &rarr; Effacer ma progression locale</em>. Contact : <a href="mailto:support@chantierqc.ca" style="color: var(--amber);">support@chantierqc.ca</a>.</p>
+    </article>
+
+    <article class="card hidden" data-lang="en">
+      <h2>1. Zero Accounts &amp; Zero Personal Data Collection</h2>
+      <p>ChantierQC operates 100% offline with no login, no external backend, and zero advertising or analytics SDKs. No name, email, or location data is collected.</p>
+
+      <h2>2. Local On-Device Storage</h2>
+      <p>Your SM-2 spaced-repetition intervals, mock exam history, bookmarks, exam checklist, and preferences stay exclusively on your iPhone or iPad protected by iOS file protection.</p>
+
+      <h2>3. In-App Purchases via Apple StoreKit 2</h2>
+      <p>One-time purchases (no subscriptions) and purchase restoration are processed solely by Apple StoreKit 2. ChantierQC never receives your payment details.</p>
+
+      <h2>4. Your Rights (Quebec Law 25)</h2>
+      <p>You can permanently erase all local study data anytime from <em>Settings &rarr; Erase Local Progress</em>. Contact: <a href="mailto:support@chantierqc.ca" style="color: var(--amber);">support@chantierqc.ca</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2026 ChantierQC • <a href="index.html" style="color: var(--amber);">Home</a> • <a href="support.html" style="color: var(--amber);">Support</a>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang === 'en' ? 'en-CA' : 'fr-CA';
+      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-lang]').forEach(function(el) {
+        el.classList.toggle('hidden', el.getAttribute('data-lang') !== lang);
+      });
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('en')) { setLang('en'); }
+  </script>
+</body>
+</html>
